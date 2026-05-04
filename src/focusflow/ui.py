@@ -642,53 +642,63 @@ class DashboardMetricCard(QWidget):
         self.accent = accent
         self.apply_theme("Light")
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 18, 18, 18)
-        layout.setSpacing(8)
-        eyebrow = QLabel("ANALYSIS")
+        layout.setContentsMargins(18, 16, 18, 16)
+        layout.setSpacing(6)
+        eyebrow = QLabel("TODAY")
         eyebrow.setObjectName("DashEyebrow")
         self.title_label = QLabel(title)
         self.title_label.setObjectName("DashTitle")
-        self.body_label = QLabel("")
-        self.body_label.setObjectName("DashBody")
-        self.body_label.setWordWrap(True)
+        self.value_label = QLabel("0")
+        self.value_label.setObjectName("DashValue")
+        self.helper_label = QLabel("")
+        self.helper_label.setObjectName("DashBody")
+        self.helper_label.setWordWrap(True)
         layout.addWidget(eyebrow)
         layout.addWidget(self.title_label)
-        layout.addWidget(self.body_label)
+        layout.addWidget(self.value_label)
+        layout.addWidget(self.helper_label)
 
-    def set_body(self, text: str) -> None:
-        self.body_label.setText(text)
+    def set_metric(self, value: str, helper_text: str = "") -> None:
+        self.value_label.setText(value)
+        self.helper_label.setText(helper_text)
 
     def apply_theme(self, theme: str) -> None:
         dark = theme == "Dark"
-        start = "#22313a" if dark else "#fffaf2"
-        end = "#1b272d" if dark else "#f4ead7"
-        border = "#3d5560" if dark else "#d8c6a8"
-        title = "#f0ede4" if dark else "#103c4a"
-        body = "#d1dadc" if dark else "#34454d"
+        start = "#102629" if dark else "#fffaf2"
+        end = "#0f2022" if dark else "#f4ead7"
+        border = "#16393c" if dark else "#d8c6a8"
+        title = "#8cb6b8" if dark else "#103c4a"
+        body = "#5f8b8d" if dark else "#34454d"
         self.setStyleSheet(
             f"""
             QWidget {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
                     stop:0 {start}, stop:1 {end});
                 border: 1px solid {border};
-                border-radius: 18px;
+                border-radius: 14px;
             }}
             QLabel#DashEyebrow {{
                 color: {self.accent};
-                font-size: 12px;
+                font-size: 11px;
                 font-weight: 700;
                 letter-spacing: 1px;
                 border: none;
             }}
             QLabel#DashTitle {{
                 color: {title};
-                font-size: 22px;
+                font-size: 12px;
+                font-weight: 500;
+                border: none;
+            }}
+            QLabel#DashValue {{
+                color: {self.accent};
+                font-size: 34px;
                 font-weight: 700;
                 border: none;
             }}
             QLabel#DashBody {{
                 color: {body};
-                font-size: 14px;
+                font-size: 12px;
                 border: none;
             }}
             """
@@ -701,8 +711,8 @@ class DashboardInsightCard(QWidget):
         self.accent = accent
         self.apply_theme("Light")
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(26, 26, 26, 26)
-        layout.setSpacing(12)
+        layout.setContentsMargins(22, 18, 22, 18)
+        layout.setSpacing(8)
         kicker = QLabel("INSIGHT")
         kicker.setObjectName("InsightKicker")
         title = QLabel(title)
@@ -719,35 +729,35 @@ class DashboardInsightCard(QWidget):
 
     def apply_theme(self, theme: str) -> None:
         dark = theme == "Dark"
-        start = "#22313a" if dark else "#fffaf2"
-        end = "#1a262c" if dark else "#f2e6d2"
-        border = "#3d5560" if dark else "#d8c6a8"
-        title = "#f0ede4" if dark else "#103c4a"
-        body = "#d1dadc" if dark else "#34454d"
+        start = "#0f2022" if dark else "#fffaf2"
+        end = "#102629" if dark else "#f2e6d2"
+        border = "#15363a" if dark else "#d8c6a8"
+        title = "#eef8f6" if dark else "#103c4a"
+        body = "#79a3a5" if dark else "#34454d"
         self.setStyleSheet(
             f"""
             QWidget {{
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
                     stop:0 {start}, stop:1 {end});
                 border: 1px solid {border};
-                border-radius: 26px;
+                border-radius: 14px;
             }}
             QLabel#InsightKicker {{
                 color: {self.accent};
-                font-size: 12px;
+                font-size: 11px;
                 font-weight: 700;
                 letter-spacing: 1px;
                 border: none;
             }}
             QLabel#InsightTitle {{
                 color: {title};
-                font-size: 20px;
+                font-size: 15px;
                 font-weight: 700;
                 border: none;
             }}
             QLabel#InsightBody {{
                 color: {body};
-                font-size: 15px;
+                font-size: 12px;
                 border: none;
             }}
             """
@@ -838,42 +848,45 @@ class MainWindow(QMainWindow):
     def _build_dashboard_tab(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
-        layout.setSpacing(16)
+        layout.setSpacing(14)
         hero_group = QGroupBox("Focus Dashboard")
         hero_layout = QVBoxLayout(hero_group)
-        hero_title = QLabel("See the shape of your workday at a glance.")
+        hero_layout.setSpacing(4)
+        hero_title = QLabel("See your work rhythm at a glance.")
         hero_title.setObjectName("SectionTitle")
         hero_title.setStyleSheet("font-size: 24px; font-weight: 700;")
         hero_subtitle = QLabel(
-            "Track how sessions, breaks, and hydration habits evolve across today, this week, and this month."
+            "A calmer snapshot of focus, breaks, hydration, and prayer rhythm across your day."
         )
         hero_subtitle.setWordWrap(True)
         hero_subtitle.setObjectName("MutedLabel")
-        hero_subtitle.setStyleSheet("font-size: 14px;")
+        hero_subtitle.setStyleSheet("font-size: 13px;")
         hero_layout.addWidget(hero_title)
         hero_layout.addWidget(hero_subtitle)
         layout.addWidget(hero_group)
 
         cards_grid = QGridLayout()
-        cards_grid.setHorizontalSpacing(14)
-        cards_grid.setVerticalSpacing(14)
-        self.daily_summary_card = DashboardMetricCard("Daily Snapshot", "#d07a43")
-        self.weekly_summary_card = DashboardMetricCard("Weekly Snapshot", "#0f6c7a")
-        self.monthly_summary_card = DashboardMetricCard("Monthly Snapshot", "#2c9c86")
-        cards_grid.addWidget(self.daily_summary_card, 0, 0)
-        cards_grid.addWidget(self.weekly_summary_card, 0, 1)
-        cards_grid.addWidget(self.monthly_summary_card, 1, 0, 1, 2)
+        cards_grid.setHorizontalSpacing(12)
+        cards_grid.setVerticalSpacing(12)
+        self.focus_metric_card = DashboardMetricCard("Focus Time", "#23c9a9")
+        self.sessions_metric_card = DashboardMetricCard("Sessions", "#29c7a8")
+        self.breaks_metric_card = DashboardMetricCard("Breaks", "#e1904a")
+        self.water_metric_card = DashboardMetricCard("Water Doses", "#4ea2ff")
+        cards_grid.addWidget(self.focus_metric_card, 0, 0)
+        cards_grid.addWidget(self.sessions_metric_card, 0, 1)
+        cards_grid.addWidget(self.breaks_metric_card, 0, 2)
+        cards_grid.addWidget(self.water_metric_card, 0, 3)
         layout.addLayout(cards_grid)
 
         insights_grid = QGridLayout()
-        insights_grid.setHorizontalSpacing(14)
-        insights_grid.setVerticalSpacing(14)
-        self.focus_insight_card = DashboardInsightCard("Focus Pattern", "#0f6c7a")
-        self.break_insight_card = DashboardInsightCard("Recovery Pattern", "#2c9c86")
-        self.hydration_insight_card = DashboardInsightCard("Hydration Pattern", "#d07a43")
-        insights_grid.addWidget(self.focus_insight_card, 0, 0)
-        insights_grid.addWidget(self.break_insight_card, 0, 1)
-        insights_grid.addWidget(self.hydration_insight_card, 1, 0, 1, 2)
+        insights_grid.setHorizontalSpacing(12)
+        insights_grid.setVerticalSpacing(12)
+        self.focus_insight_card = DashboardInsightCard("Focus Pattern", "#23c9a9")
+        self.hydration_insight_card = DashboardInsightCard("Hydration Pattern", "#4ea2ff")
+        self.break_insight_card = DashboardInsightCard("Recovery Pattern", "#e1904a")
+        insights_grid.addWidget(self.focus_insight_card, 0, 0, 1, 2)
+        insights_grid.addWidget(self.hydration_insight_card, 0, 2, 1, 2)
+        insights_grid.addWidget(self.break_insight_card, 1, 0, 1, 4)
         layout.addLayout(insights_grid)
         layout.addStretch()
         scroll = QScrollArea()
@@ -1047,9 +1060,10 @@ class MainWindow(QMainWindow):
         )
         self.reminder_delivery_combo = QComboBox()
         self.reminder_delivery_combo.addItems(["forced_popup", "notification"])
+        self.reminder_delivery_combo.currentTextChanged.connect(self._update_popup_dismiss_controls)
         self.popup_dismiss_mode_combo = QComboBox()
         self.popup_dismiss_mode_combo.addItems(["buttons_only", "any_key", "specific_key"])
-        self.popup_dismiss_mode_combo.currentTextChanged.connect(self._update_popup_dismiss_inputs)
+        self.popup_dismiss_mode_combo.currentTextChanged.connect(self._update_popup_dismiss_controls)
         self.popup_dismiss_key_input = QLineEdit()
         self.popup_dismiss_key_input.setPlaceholderText("Example: Esc or Enter")
         self.method_input = QLineEdit()
@@ -1181,7 +1195,7 @@ class MainWindow(QMainWindow):
         self.popup_dismiss_key_input.setText(
             self.profile.preferences.popup_dismiss_key
         )
-        self._update_popup_dismiss_inputs(self.popup_dismiss_mode_combo.currentText())
+        self._update_popup_dismiss_controls()
         self.method_input.setText(self.profile.preferences.prayer_calculation_method)
         self.session_duration_spin.setValue(
             self.profile.preferences.session_duration_minutes
@@ -1251,17 +1265,21 @@ class MainWindow(QMainWindow):
 
     def apply_theme(self, theme: str) -> None:
         self.setStyleSheet(build_main_stylesheet(theme))
-        self.daily_summary_card.apply_theme(theme)
-        self.weekly_summary_card.apply_theme(theme)
-        self.monthly_summary_card.apply_theme(theme)
+        self.focus_metric_card.apply_theme(theme)
+        self.sessions_metric_card.apply_theme(theme)
+        self.breaks_metric_card.apply_theme(theme)
+        self.water_metric_card.apply_theme(theme)
         self.focus_insight_card.apply_theme(theme)
         self.break_insight_card.apply_theme(theme)
         self.hydration_insight_card.apply_theme(theme)
         self.refresh_event_views()
         self.refresh_history_views(force=True)
 
-    def _update_popup_dismiss_inputs(self, mode: str) -> None:
-        self.popup_dismiss_key_input.setEnabled(mode == "specific_key")
+    def _update_popup_dismiss_controls(self, _value: str = "") -> None:
+        popup_enabled = self.reminder_delivery_combo.currentText() == "forced_popup"
+        self.popup_dismiss_mode_combo.setEnabled(popup_enabled)
+        key_enabled = popup_enabled and self.popup_dismiss_mode_combo.currentText() == "specific_key"
+        self.popup_dismiss_key_input.setEnabled(key_enabled)
 
     def _build_icon_button(
         self,
@@ -1807,9 +1825,25 @@ class MainWindow(QMainWindow):
     def refresh_dashboard(self, force: bool = False) -> None:
         if not force and not self.dashboard_dirty:
             return
-        self.daily_summary_card.set_body(self._format_period_summary(1))
-        self.weekly_summary_card.set_body(self._format_period_summary(7))
-        self.monthly_summary_card.set_body(self._format_period_summary(30))
+        daily = self._period_metrics(1)
+        weekly = self._period_metrics(7)
+        monthly = self._period_metrics(30)
+        self.focus_metric_card.set_metric(
+            format_seconds(daily["focus_seconds"]),
+            f"Month total {format_seconds(monthly['focus_seconds'])}",
+        )
+        self.sessions_metric_card.set_metric(
+            str(daily["sessions"]),
+            f"{weekly['sessions']} sessions this week",
+        )
+        self.breaks_metric_card.set_metric(
+            str(daily["breaks"]),
+            f"{format_seconds(daily['break_seconds'])} of breaks today",
+        )
+        self.water_metric_card.set_metric(
+            str(daily["water_doses"]),
+            f"{weekly['water_doses']} doses this week",
+        )
         insights = self._build_insights()
         self.focus_insight_card.set_body(insights["focus"])
         self.break_insight_card.set_body(insights["breaks"])
@@ -1838,16 +1872,16 @@ class MainWindow(QMainWindow):
         )
         return {
             "focus": (
-                f"Today you logged {daily['sessions']} sessions. "
-                f"This month you accumulated {format_seconds(monthly['focus_seconds'])} of focused work."
+                f"Today: {daily['sessions']} session(s) and {format_seconds(daily['focus_seconds'])} focused. "
+                f"Month total: {format_seconds(monthly['focus_seconds'])}."
             ),
             "breaks": (
-                f"This week you completed {weekly['completed']} timed sessions and took {weekly['breaks']} breaks. "
-                f"Total recovery time this month is {format_seconds(monthly['break_seconds'])}."
+                f"This week: {weekly['breaks']} breaks across {weekly['completed']} completed sessions. "
+                f"Recovery this month: {format_seconds(monthly['break_seconds'])}."
             ),
             "hydration": (
-                f"You responded to {weekly_hydration_rate:.0f}% of this week's hydration reminders. "
-                f"Today you logged {daily['water_doses']} water doses."
+                f"Hydration response this week: {weekly_hydration_rate:.0f}%. "
+                f"Water doses logged today: {daily['water_doses']}."
             ),
         }
 

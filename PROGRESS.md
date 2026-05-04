@@ -73,3 +73,4 @@
 1. Run another manual desktop test on the target machine and validate the new full-screen reminder flow.
 2. Review whether prayer reminders should always interrupt active breaks or remain queued until the break completes.
 3. Decide how rich the history page should become next: filtering, export, or analytics.
+- Restyled the dashboard and insight cards to more closely match the reference mockup, with compact top metrics and darker emerald card styling.
